@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Sitemap line added once DOMAIN is set in business.json
