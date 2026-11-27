@@ -7,7 +7,8 @@
   --navy:#0D1A33;      /* text, header type, dark bands */
   --navy-deep:#08111F; /* footer */
   --dusk:#8FB4E3;      /* small accents and rules on navy only */
-  --dusk-lt:#A8C4E8;   /* small text on navy */
+  --dusk-lt:#A8C4E8;
+  --teal:#2DD4BF;      /* v8 accent: flat, on navy only (9.3:1); never text on light */   /* small text on navy */
   --orange:#FF6A2B;    /* call buttons only, navy text */
   --orange-hi:#FF8550;
   --white:#FFFFFF;
@@ -411,3 +412,22 @@ h2{font-size:clamp(32px,4.2vw,54px);font-weight:800;letter-spacing:-.02em}
   .sec--dusk .numbers li{border-top-color:rgba(13,26,51,.35)}
   .cta{padding:64px 0}
 }
+
+/* ================= v8: teal accent (flat, sparing, on navy only) ================= */
+.topline .open-badge.is-open{color:var(--teal)}
+.topline .open-badge.is-open::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:6px;vertical-align:1px}
+.primary-nav a[aria-current="page"]{text-decoration-color:var(--teal)}
+.hero-rating a{text-decoration-color:var(--teal)}
+.hero-rating{border-top-color:var(--teal)}
+.svc-list .svc-n{color:var(--teal)}
+.svc-list a:hover .svc-n{background:var(--navy);color:var(--teal)}
+.svc-list a:hover .svc-name{text-decoration-color:var(--teal);text-decoration-thickness:3px}
+.sec--orange .stars{display:inline-flex;background:var(--navy);color:var(--teal);padding:8px 10px;border-radius:4px}
+.sec--navy .split-l h2::before,.cta h2::before{content:"";display:block;width:64px;height:4px;background:var(--teal);margin-bottom:20px}
+.sec--navy .ticks{border-top-color:var(--teal)}
+.text-link--light,.sec--navy .ticks a{text-decoration-color:var(--teal)}
+.cta{border-top-color:var(--teal)}
+.cta-dir{text-decoration-color:var(--teal)}
+.page-head .crumbs a{text-decoration-color:var(--teal)}
+.footer-h{color:var(--teal)}
+.site-footer{border-top:4px solid var(--teal)}
