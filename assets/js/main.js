@@ -30,12 +30,6 @@
   var hdr = document.querySelector(".site-header");
   if (hdr) { var onS = function () { hdr.classList.toggle("is-scrolled", window.scrollY > 8); }; onS(); window.addEventListener("scroll", onS, { passive: true }); }
 
-  /* Gentle reveal on scroll (skipped when the user prefers reduced motion) */
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll(".bento-cell, .svc-row, .features li, .split-copy, .faq-list, .facts, .steps li, .review-card, .cta-panel").forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
-  }
-
   /* Mobile navigation: aria-expanded, Esc to close, focus trap while open */
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("primary-nav");
@@ -43,7 +37,7 @@
     var isOpen = function () { return toggle.getAttribute("aria-expanded") === "true"; };
     var setOpen = function (open) {
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu"); toggle.textContent = open ? "Close" : "Menu";
       nav.classList.toggle("is-open", open);
       root.classList.toggle("nav-open", open);
     };
