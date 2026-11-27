@@ -431,3 +431,86 @@ h2{font-size:clamp(32px,4.2vw,54px);font-weight:800;letter-spacing:-.02em}
 .page-head .crumbs a{text-decoration-color:var(--teal)}
 .footer-h{color:var(--teal)}
 .site-footer{border-top:4px solid var(--teal)}
+
+/* ================= v9: logo, oversized headline, duotone photo, tread + phone band, quote-ready reviews ================= */
+.brand{flex-direction:row;align-items:center;gap:12px}
+.brand .mark{width:40px;height:44px;flex:none}
+.brand-text{display:flex;flex-direction:column}
+.brand-name{text-transform:uppercase;letter-spacing:.01em;font-size:24px}
+.brand-sub{font:500 13px var(--mono);letter-spacing:-.02em;color:var(--teal);margin-top:5px}
+.footer-name{display:flex;align-items:center;gap:12px;text-transform:uppercase}
+.footer-name .mark{width:36px;height:40px}
+
+/* headline: oversized, two-tone */
+.hero-grid{grid-template-columns:7fr 5fr;gap:64px}
+.hero h1{font-size:clamp(48px,6.8vw,104px);line-height:.94;letter-spacing:-.035em}
+.h1-a{display:block}
+.hero-photo img{filter:grayscale(1) sepia(.55) hue-rotate(178deg) saturate(1.7) contrast(1.08);aspect-ratio:4/4.6}
+
+/* tread strip on the facts band (flat SVG pattern) */
+.facts-bar{padding-top:18px;background:var(--dusk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 0h10l8 7-8 7H0l8-7z' fill='%230D1A33'/%3E%3C/svg%3E") repeat-x 0 0}
+
+/* bold section numbers */
+.sec-num{font:800 clamp(56px,6vw,88px)/.8 var(--head);letter-spacing:-.04em;color:var(--navy);margin:0 0 18px;font-variant-numeric:tabular-nums}
+.sec--navy .sec-num{color:var(--teal)}
+.sec--navy .split-l .sec-num + h2::before{display:none}
+
+/* giant phone band: orange with a diagonal bottom edge into navy */
+.phone-band{position:relative;background:var(--orange);color:var(--navy);padding:96px 0 136px}
+.phone-band::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:72px;background:var(--navy);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.phone-band .wrap{position:relative}
+.phone-kicker{font:500 16px var(--mono);letter-spacing:.02em;text-transform:uppercase;margin:0 0 8px}
+.phone-giant{display:block;width:max-content;max-width:100%;font:500 clamp(44px,10.4vw,152px)/1 var(--mono);letter-spacing:-.06em;word-spacing:-.35em;text-decoration:none;margin-left:-.04em}
+.phone-giant:hover{text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:12px}
+.phone-sub{font:500 17px var(--mono);margin:20px 0 0}
+.phone-band :focus-visible{outline-color:var(--navy)}
+
+/* reviews block (navy; quotes render here once approved) */
+.sec--reviews{padding-top:72px}
+.rv-grid{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:end}
+.sec--reviews .rv-num{color:#fff;font-size:clamp(120px,15vw,220px)}
+.sec--reviews .stars{color:var(--teal);margin:14px 0 6px}
+.sec--reviews .stars .ic{width:30px;height:30px}
+.rv-src{font:500 15px var(--mono);color:var(--dusk-lt);margin:0}
+.rv-copy h2{color:#fff}
+.rv-copy .big-p{color:#E3EBF6}
+.btn--line-light{border-color:#fff;color:#fff;background:transparent}
+.btn--line-light:hover{background:#fff;color:var(--navy)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:56px}
+.quotes li{border-top:4px solid var(--teal);padding-top:20px}
+.quotes blockquote{margin:0;font-size:20px}
+.q-by{font:500 15px var(--mono);color:var(--dusk-lt)}
+
+/* about band on dusk with the line drawing */
+.sec--about .shop-art{display:block;width:100%;max-width:380px;height:auto;margin-top:36px;color:var(--navy)}
+.shop-art .art-sign{fill:var(--orange)}
+.shop-art .art-text{fill:var(--navy)}
+.sec--about .ticks{border-top:2px solid var(--navy)}
+.sec--about .ticks li{border-bottom-color:rgba(13,26,51,.35);font-size:21px}
+.sec--about .ticks a{text-decoration-color:var(--navy)}
+.text-link--dark{color:var(--navy);text-decoration-color:var(--navy)}
+
+/* micro-interactions (no scroll animation) */
+.btn{transition:transform .15s ease,background-color .15s,color .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.svc-go .ic{transition:transform .15s ease}
+.svc-list a:hover .svc-go .ic{transform:translate(6px,5px)}
+.svc-list .svc-n{transition:background-color .15s,color .15s}
+.svc-list a:hover .svc-n{background:var(--orange);color:var(--navy)}
+@media (prefers-reduced-motion:reduce){.btn:hover,.btn:active,.svc-list a:hover .svc-go .ic{transform:none}}
+
+@media (min-width:1400px){:root{--wrap:1280px}}
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .rv-grid{grid-template-columns:1fr;gap:24px}
+}
+@media (max-width:700px){
+  .brand-name{font-size:21px}
+  .brand .mark{width:34px;height:38px}
+  .hero h1{font-size:clamp(42px,12.4vw,56px)}
+  .phone-band{padding:64px 0 100px}
+  .phone-band::after{height:40px}
+  .phone-giant{font-size:clamp(36px,11.6vw,56px)}
+  .sec-num{font-size:56px}
+}
