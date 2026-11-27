@@ -1,0 +1,24 @@
+name: decode-binaries
+on:
+  push:
+    paths: ['.github/workflows/decode-binaries.yml']
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for f in $(git ls-files '*.b64'); do
+            base64 -d "$f" > "${f%.b64}"
+            git rm -q "$f"
+          done
+          : > .nojekyll
+          git rm -q .github/workflows/decode-binaries.yml
+          sha256sum assets/fonts/plusjakarta-latin.woff2 assets/img/og-image.jpg assets/img/apple-touch-icon.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add binary assets (fonts, images)"
+          git push
